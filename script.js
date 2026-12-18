@@ -1,15 +1,29 @@
+/* ==========================================================================
+   Portfólio | Filipe Picinin
+   Organização: utilitários · animação de entrada · header/scroll · navegação
+                tema · arco-íris interativo · modal de ajustes · lightbox · contato
+   ========================================================================== */
+'use strict';
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rootEl = document.documentElement;
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+// Ano atual no rodapé
+const yearEl = $('#ano');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
 // ==========================================
 // ANIMAÇÃO DE ENTRADA (sem bibliotecas externas)
 // ==========================================
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const revealEls = document.querySelectorAll('[data-reveal]');
+const revealEls = $$('[data-reveal]');
 if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const revealObserver = new IntersectionObserver((entries, obs) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
+            observer.unobserve(entry.target);
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => revealObserver.observe(el));
@@ -17,134 +31,155 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
     revealEls.forEach(el => el.classList.add('is-visible'));
 }
 
-// Ano atual no rodapé
-const anoEl = document.getElementById('ano');
-if (anoEl) anoEl.textContent = new Date().getFullYear();
+// ==========================================
+// HEADER, BOTÃO "VOLTAR AO TOPO" E MENU ATIVO
+// ==========================================
+const header = $('#site-header');
+const toTopBtn = $('#to-top');
+
+let scrollTicking = false;
+function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+        scrollTicking = false;
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+        toTopBtn.classList.toggle('is-visible', window.scrollY > 700);
+    });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+});
+
+// Scroll-spy: destaca no menu a seção que está na tela
+const navLinks = $$('.nav a');
+const spyTargets = navLinks
+    .map(link => ({ link, section: $(link.getAttribute('href')) }))
+    .filter(item => item.section);
+
+if ('IntersectionObserver' in window && spyTargets.length) {
+    const spyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(l => l.removeAttribute('aria-current'));
+            const match = spyTargets.find(item => item.section === entry.target);
+            if (match) match.link.setAttribute('aria-current', 'true');
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spyTargets.forEach(item => spyObserver.observe(item.section));
+}
 
 // ==========================================
-// SELEÇÃO DE ELEMENTOS DO DOM
+// MENU MOBILE
 // ==========================================
-const tracksContainer = document.querySelector('.rainbow-tracks-container');
-const wrapper = document.querySelector('.hero-image-wrapper');
-const configBtn = document.getElementById('config-btn');
-const configModal = document.getElementById('config-modal');
-const closeModalBtn = document.getElementById('close-modal-btn');
-const modalContent = document.querySelector('.modal-content');
-const modalHeader = modalContent.querySelector('h3');
+const menuToggle = $('#menu-toggle');
+const mobileMenu = $('#mobile-menu');
+const desktopQuery = window.matchMedia('(min-width: 961px)');
 
-const inputWidth = document.getElementById('input-width');
-const inputRadius = document.getElementById('input-radius');
-const inputQuantity = document.getElementById('input-quantity');
+function setMenu(open) {
+    mobileMenu.classList.toggle('active', open);
+    menuToggle.classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+}
 
-const valWidth = document.getElementById('val-width');
-const valRadius = document.getElementById('val-radius');
-const valQuantity = document.getElementById('val-quantity');
-
-// Elementos do Menu de Nuvens
-const menuToggle = document.getElementById('menu-toggle');
-const cloudMenu = document.getElementById('cloud-menu');
-const cloudBackdrop = document.getElementById('cloud-backdrop');
-const menuLinks = document.querySelectorAll('.menu-link');
-
-// Elementos de Tema
-const themeToggleBtn = document.getElementById('theme-toggle');
-const themeIcon = themeToggleBtn.querySelector('i');
-const themeText = themeToggleBtn.querySelector('span');
+menuToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('active')));
+// fecha na hora: com o body travado o navegador não rolaria até a seção
+$$('a', mobileMenu).forEach(link => link.addEventListener('click', () => setMenu(false)));
+desktopQuery.addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 // ==========================================
-// CONFIGURAÇÕES DO ARCO-ÍRIS (MEIO CÍRCULO)
+// TEMA CLARO / ESCURO
+// (a classe inicial é aplicada por um script no <head>, sem "flash")
 // ==========================================
-let config = {
+const themeToggleBtn = $('#theme-toggle');
+const themeColorMeta = $('meta[name="theme-color"]');
+
+function updateThemeUI(isLight) {
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f7f8fb' : '#0a0d14');
+}
+updateThemeUI(rootEl.classList.contains('light-mode'));
+
+themeToggleBtn.addEventListener('click', () => {
+    const isLight = rootEl.classList.toggle('light-mode');
+    try { localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark'); } catch (e) { /* navegação privada */ }
+    updateThemeUI(isLight);
+});
+
+// ==========================================
+// ARCO-ÍRIS INTERATIVO (MEIO CÍRCULO)
+// ==========================================
+const tracksContainer = $('.rainbow-tracks-container');
+const colors = ['#ff0055', '#ff5500', '#ffcc00', '#00ff66', '#00ccff', '#9900ff'];
+
+const config = {
     width: 14,
     borderRadius: 20,
-    quantity: 24,       // Quantidade ideal de traços para preencher os 180 graus
-    radius: 230         // Raio do Arco-Íris no Desktop
+    quantity: 24,
+    radius: getArcRadius()
 };
 
 // Raio do arco de acordo com a largura da tela
 function getArcRadius() {
-    if (window.innerWidth <= 480) return 115;
-    if (window.innerWidth <= 900) return 150;
+    if (window.innerWidth <= 480) return 105;
+    if (window.innerWidth <= 960) return 150;
     return 230;
 }
-config.radius = getArcRadius();
-// Repassa o valor do raio como variável CSS para que a foto o acompanhe na ponta
-document.documentElement.style.setProperty('--arc-radius', `${config.radius}px`);
 
-const colors = ['#ff0055', '#ff5500', '#ffcc00', '#00ff66', '#00ccff', '#9900ff'];
+function arcPosition(index) {
+    // Distribui os ângulos de 180º a 360º, gerando o semicírculo superior
+    const percent = config.quantity > 1 ? index / (config.quantity - 1) : 0;
+    const angle = Math.PI + percent * Math.PI;
+    return {
+        percent,
+        angle,
+        x: Math.cos(angle) * config.radius,
+        y: Math.sin(angle) * config.radius
+    };
+}
 
 function generateRainbow() {
-    tracksContainer.innerHTML = '';
-    
-    // Injeta a propriedade CSS atualizada
-    document.documentElement.style.setProperty('--arc-radius', `${config.radius}px`);
+    tracksContainer.textContent = '';
+    rootEl.style.setProperty('--arc-radius', `${config.radius}px`);
 
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < config.quantity; i++) {
+        const { percent, angle, x, y } = arcPosition(i);
         const track = document.createElement('div');
-        track.classList.add('rainbow-track');
-
-        // MATEMÁTICA DO MEIO CÍRCULO:
-        // Distribuímos os ângulos de 180º a 360º (PI a 2*PI radianos), gerando o semicírculo superior.
-        const percent = i / (config.quantity - 1);
-        const angle = Math.PI + (percent * Math.PI); 
-
-        const offsetX = Math.cos(angle) * config.radius;
-        const offsetY = Math.sin(angle) * config.radius;
-        const colorIndex = Math.floor(percent * (colors.length - 1));
-
-        track.style.setProperty('--track-color', colors[colorIndex]);
+        track.className = 'rainbow-track';
+        track.style.setProperty('--track-color', colors[Math.floor(percent * (colors.length - 1))]);
         track.style.setProperty('--track-w', `${config.width}px`);
         track.style.setProperty('--track-r', `${config.borderRadius}px`);
-        track.style.setProperty('--offset-x', `${offsetX}px`);
-        track.style.setProperty('--offset-y', `${offsetY}px`);
-
-        // Rotaciona cada barra perpendicularmente à curva do arco
-        track.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${angle + Math.PI / 2}rad)`;
-        tracksContainer.appendChild(track);
+        // cada barra fica perpendicular à curva do arco
+        track.style.transform = `translate(${x}px, ${y}px) rotate(${angle + Math.PI / 2}rad)`;
+        fragment.appendChild(track);
     }
+    tracksContainer.appendChild(fragment);
 }
-generateRainbow();
 
-// Interação Dinâmica: Barras olham para o ponteiro do Mouse
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
-
 let heroVisible = true;
-if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; })
-        .observe(document.querySelector('.hero'));
-}
 
+// As barras "olham" para o ponteiro do mouse
 function updateTrackRotations() {
     const rect = tracksContainer.getBoundingClientRect();
     if (rect.width === 0) return;
-
-    // Centro da base do arco-íris
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    const allTracks = document.querySelectorAll('.rainbow-track');
 
-    allTracks.forEach((track, index) => {
-        const percent = index / (config.quantity - 1);
-        const baseAngle = Math.PI + (percent * Math.PI);
-
-        const trackX = centerX + Math.cos(baseAngle) * config.radius;
-        const trackY = centerY + Math.sin(baseAngle) * config.radius;
-
-        const dx = mouseX - trackX;
-        const dy = mouseY - trackY;
-        
-        // Calcula o ângulo em direção ao mouse
-        const targetAngle = Math.atan2(dy, dx) + Math.PI / 2;
-
-        const offsetX = Math.cos(baseAngle) * config.radius;
-        const offsetY = Math.sin(baseAngle) * config.radius;
-
-        track.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${targetAngle}rad)`;
+    $$('.rainbow-track', tracksContainer).forEach((track, index) => {
+        const { x, y } = arcPosition(index);
+        const target = Math.atan2(mouseY - (centerY + y), mouseX - (centerX + x)) + Math.PI / 2;
+        track.style.transform = `translate(${x}px, ${y}px) rotate(${target}rad)`;
     });
 }
 
-// Agrupa as atualizações em um quadro de animação (evita recalcular a cada pixel do mouse)
 let rotationFrame = null;
 function scheduleTrackRotations() {
     if (rotationFrame || !heroVisible) return;
@@ -154,15 +189,25 @@ function scheduleTrackRotations() {
     });
 }
 
+function rebuildRainbow() {
+    generateRainbow();
+    updateTrackRotations();
+}
+
+generateRainbow();
+
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe($('.hero'));
+}
+
 if (!prefersReducedMotion) {
-    window.addEventListener('mousemove', (e) => {
+    window.addEventListener('mousemove', e => {
         mouseX = e.clientX;
         mouseY = e.clientY;
         scheduleTrackRotations();
     }, { passive: true });
 }
 
-// Reajuste em mudanças de tela (Responsividade)
 let resizeTimer = null;
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
@@ -170,91 +215,39 @@ window.addEventListener('resize', () => {
         const newRadius = getArcRadius();
         if (newRadius === config.radius) return;
         config.radius = newRadius;
-        generateRainbow();
-        updateTrackRotations();
+        rebuildRainbow();
     }, 150);
 });
 
-// Ouvintes dos Sliders do Modal
-inputWidth.addEventListener('input', (e) => {
-    config.width = parseInt(e.target.value);
-    valWidth.innerText = `${config.width}px`;
-    generateRainbow();
-    updateTrackRotations();
-});
-
-inputRadius.addEventListener('input', (e) => {
-    config.borderRadius = parseInt(e.target.value);
-    valRadius.innerText = `${config.borderRadius}px`;
-    generateRainbow();
-    updateTrackRotations();
-});
-
-inputQuantity.addEventListener('input', (e) => {
-    config.quantity = parseInt(e.target.value);
-    valQuantity.innerText = config.quantity;
-    generateRainbow();
-    updateTrackRotations();
-});
-
 // ==========================================
-// CONTROLE DO MENU DE NUVENS
+// MODAL DE AJUSTES DO EFEITO (ARRASTÁVEL)
 // ==========================================
-function toggleMenu() {
-    const isActive = cloudMenu.classList.toggle('active');
-    menuToggle.classList.toggle('active', isActive);
-    menuToggle.setAttribute('aria-expanded', String(isActive));
-    menuToggle.setAttribute('aria-label', isActive ? 'Fechar menu' : 'Abrir menu');
-    document.body.style.overflow = isActive ? 'hidden' : '';
-    if (isActive && menuLinks[0]) setTimeout(() => menuLinks[0].focus(), 300);
-}
+const configBtn = $('#config-btn');
+const configModal = $('#config-modal');
+const closeModalBtn = $('#close-modal-btn');
+const modalContent = $('.modal-content', configModal);
+const modalHeader = $('h3', modalContent);
 
-menuToggle.addEventListener('click', toggleMenu);
-cloudBackdrop.addEventListener('click', toggleMenu);
-menuLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        // fecha já: com o body travado (overflow hidden) o navegador não rolaria até a seção
-        if (cloudMenu.classList.contains('active')) toggleMenu();
+const sliders = [
+    { input: $('#input-width'), label: $('#val-width'), key: 'width', suffix: 'px' },
+    { input: $('#input-radius'), label: $('#val-radius'), key: 'borderRadius', suffix: 'px' },
+    { input: $('#input-quantity'), label: $('#val-quantity'), key: 'quantity', suffix: '' }
+];
+
+sliders.forEach(({ input, label, key, suffix }) => {
+    input.addEventListener('input', () => {
+        config[key] = parseInt(input.value, 10);
+        label.textContent = `${config[key]}${suffix}`;
+        rebuildRainbow();
     });
 });
 
-// ==========================================
-// PERSISTÊNCIA E ALTERNÂNCIA DE TEMA
-// ==========================================
-// A classe inicial é aplicada por um script no <head> (evita o "flash" de tema errado).
-const rootEl = document.documentElement;
-updateThemeUI(rootEl.classList.contains('light-mode'));
-
-themeToggleBtn.addEventListener('click', () => {
-    const isLightNow = rootEl.classList.toggle('light-mode');
-    try { localStorage.setItem('portfolio-theme', isLightNow ? 'light' : 'dark'); } catch (e) { /* ignora */ }
-    updateThemeUI(isLightNow);
-});
-
-function updateThemeUI(isLight) {
-    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', isLight ? '#f9fafb' : '#0b0f19');
-    if (isLight) {
-        themeIcon.className = 'fas fa-sun';
-        themeText.innerText = 'Modo Claro';
-    } else {
-        themeIcon.className = 'fas fa-moon';
-        themeText.innerText = 'Modo Escuro';
-    }
-}
-
-// ==========================================
-// COMPORTAMENTO DO MODAL CONFIGURADOR (DRAG)
-// ==========================================
 function openModal() {
     configModal.classList.add('active');
     configModal.setAttribute('aria-hidden', 'false');
-    const left = (window.innerWidth - modalContent.offsetWidth) / 2;
-    const top = (window.innerHeight - modalContent.offsetHeight) / 2;
-    modalContent.style.left = `${Math.max(0, left)}px`;
-    modalContent.style.top = `${Math.max(0, top)}px`;
-    inputWidth.focus();
+    modalContent.style.left = `${Math.max(0, (window.innerWidth - modalContent.offsetWidth) / 2)}px`;
+    modalContent.style.top = `${Math.max(0, (window.innerHeight - modalContent.offsetHeight) / 2)}px`;
+    sliders[0].input.focus();
 }
 
 function closeModal() {
@@ -265,81 +258,107 @@ function closeModal() {
 
 configBtn.addEventListener('click', openModal);
 closeModalBtn.addEventListener('click', closeModal);
-configModal.addEventListener('click', (e) => { if (e.target === configModal) closeModal(); });
+configModal.addEventListener('click', e => { if (e.target === configModal) closeModal(); });
 
 // Tab fica preso dentro do modal enquanto ele está aberto
-configModal.addEventListener('keydown', (e) => {
+configModal.addEventListener('keydown', e => {
     if (e.key !== 'Tab') return;
-    const focusables = configModal.querySelectorAll('input, button');
+    const focusables = $$('input, button', configModal);
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-// Tecla Esc fecha o modal ou o menu
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (configModal.classList.contains('active')) closeModal();
-    else if (cloudMenu.classList.contains('active')) { toggleMenu(); menuToggle.focus(); }
+    else if (mobileMenu.classList.contains('active')) { setMenu(false); menuToggle.focus(); }
 });
 
-let isDragging = false;
-let startX, startY, initialLeft, initialTop;
+// Arrastar o modal pelo título
+let dragging = false;
+let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
 
-modalHeader.addEventListener('pointerdown', (e) => {
-    isDragging = true;
+modalHeader.addEventListener('pointerdown', e => {
+    dragging = true;
     startX = e.clientX;
     startY = e.clientY;
     initialLeft = modalContent.offsetLeft;
     initialTop = modalContent.offsetTop;
-    modalHeader.style.cursor = 'grabbing';
     e.preventDefault();
 });
 
-window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    let newLeft = initialLeft + dx;
-    let newTop = initialTop + dy;
-
+window.addEventListener('pointermove', e => {
+    if (!dragging) return;
     const maxX = window.innerWidth - modalContent.offsetWidth;
     const maxY = window.innerHeight - modalContent.offsetHeight;
-
-    newLeft = Math.max(0, Math.min(newLeft, maxX));
-    newTop = Math.max(0, Math.min(newTop, maxY));
-
-    modalContent.style.left = `${newLeft}px`;
-    modalContent.style.top = `${newTop}px`;
+    modalContent.style.left = `${Math.max(0, Math.min(initialLeft + e.clientX - startX, maxX))}px`;
+    modalContent.style.top = `${Math.max(0, Math.min(initialTop + e.clientY - startY, maxY))}px`;
 });
 
-window.addEventListener('pointerup', () => {
-    isDragging = false;
-    modalHeader.style.cursor = 'move';
-});
-
+window.addEventListener('pointerup', () => { dragging = false; });
 
 // ==========================================
 // LIGHTBOX DOS CERTIFICADOS
 // ==========================================
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxClose = document.getElementById('lightbox-close');
+const lightbox = $('#lightbox');
+const lightboxImg = $('#lightbox-img');
 
 if (lightbox && typeof lightbox.showModal === 'function') {
-    document.querySelectorAll('.cert-zoom').forEach(btn => {
+    $$('.cert-zoom').forEach(btn => {
         btn.addEventListener('click', () => {
             lightboxImg.src = btn.dataset.full;
             lightboxImg.alt = btn.dataset.alt || '';
             lightbox.showModal();
         });
     });
-    lightboxClose.addEventListener('click', () => lightbox.close());
-    // clique fora da imagem fecha
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+    $('#lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
 } else {
     // navegadores sem <dialog>: o botão simplesmente não amplia
-    document.querySelectorAll('.cert-zoom').forEach(btn => { btn.style.cursor = 'default'; });
+    $$('.cert-zoom').forEach(btn => { btn.style.cursor = 'default'; });
+}
+
+// ==========================================
+// COPIAR E-MAIL + AVISO (TOAST)
+// ==========================================
+const toast = $('#toast');
+let toastTimer = null;
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+}
+
+async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+    }
+    // alternativa para contextos sem a Clipboard API
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('copy failed');
+}
+
+const copyBtn = $('#copy-email');
+if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+        try {
+            await copyText(copyBtn.dataset.email);
+            showToast('E-mail copiado!');
+        } catch (e) {
+            showToast('Não foi possível copiar. Selecione o e-mail manualmente.');
+        }
+    });
 }

@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GjkiusM3xQE6cUVgkTP9UQJSmwkVjRp/oSQ1PnXQ+/Y='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Filipe Picinin | Desenvolvedor Web</title>
     <meta name="description" content="Portfólio de Filipe Picinin: técnico em Informática (CEAP) e futuro aluno de Engenharia de Software. Projetos web, trajetória, certificações Oracle e contato.">
     <meta name="author" content="Filipe Picinin">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0a0d14">
     <link rel="canonical" href="https://picininf.github.io/portfolio-picinin/">
     <script>
         /* aplica o tema antes de pintar a página (evita o "flash" de tema errado) */
@@ -14,9 +17,7 @@
             var d = document.documentElement, t = null;
             d.classList.add('js');
             try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
-            if (t === 'light') {
-                d.classList.add('light-mode');
-            }
+            if (t === 'light') d.classList.add('light-mode');
         })();
     </script>
 
@@ -27,582 +28,485 @@
     <meta property="og:image" content="https://picininf.github.io/portfolio-picinin/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Filipe Picinin | Desenvolvedor Web">
     <meta name="twitter:description" content="Projetos web, trajetória, tecnologias e certificações.">
     <meta name="twitter:image" content="https://picininf.github.io/portfolio-picinin/og-image.jpg">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Filipe Picinin","url":"https://picininf.github.io/portfolio-picinin/","image":"https://picininf.github.io/portfolio-picinin/avatar.jpg","jobTitle":"Desenvolvedor Web","sameAs":["https://github.com/picininf","https://linkedin.com/in/filipe-picinin"],"knowsAbout":["Java","JavaScript","React","Node.js","Python","Supabase"]}
+    {"@context":"https://schema.org","@type":"Person","name":"Filipe Picinin","url":"https://picininf.github.io/portfolio-picinin/","image":"https://picininf.github.io/portfolio-picinin/avatar.webp","jobTitle":"Desenvolvedor Web","sameAs":["https://github.com/picininf","https://linkedin.com/in/filipe-picinin"],"knowsAbout":["Java","JavaScript","React","Node.js","Python","Supabase"]}
     </script>
-    <meta property="og:locale" content="pt_BR">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="avatar.webp">
     <link rel="stylesheet" href="style.css">
-    <link rel="preload" as="image" href="avatar.jpg">
 </head>
 <body>
 
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
-    <aside class="floating-contact-card" data-reveal="left" aria-label="Contato rápido">
-        <div class="floating-contact-header">
-            <span class="pulse-indicator" aria-hidden="true"></span>
-            <h2 class="floating-contact-title">Fale Comigo</h2>
-        </div>
-        <div class="floating-contact-body">
-            <a href="https://wa.me/5511961122160" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="WhatsApp: (11) 96112-2160">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                <span>(11) 96112-2160</span>
-            </a>
-            <a href="mailto:filipepicinin7@gmail.com" class="contact-item" aria-label="E-mail: filipepicinin7@gmail.com">
-                <i class="far fa-envelope" aria-hidden="true"></i>
-                <span>filipepicinin7@gmail.com</span>
-            </a>
-            <a href="https://linkedin.com/in/filipe-picinin" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/picininf" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="GitHub">
-                <i class="fab fa-github" aria-hidden="true"></i>
-                <span>GitHub</span>
-            </a>
-        </div>
-    </aside>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-github" viewBox="0 0 512 512"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+<symbol id="i-linkedin-in" viewBox="0 0 448 512"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></symbol>
+<symbol id="i-up-right-from-square" viewBox="0 0 512 512"><path d="M290.4 19.8C295.4 7.8 307.1 0 320 0L480 0c17.7 0 32 14.3 32 32l0 160c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9L400 157.3 246.6 310.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L354.7 112 297.4 54.6c-9.2-9.2-11.9-22.9-6.9-34.9zM0 176c0-44.2 35.8-80 80-80l80 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-80 0c-8.8 0-16 7.2-16 16l0 256c0 8.8 7.2 16 16 16l256 0c8.8 0 16-7.2 16-16l0-80c0-17.7 14.3-32 32-32s32 14.3 32 32l0 80c0 44.2-35.8 80-80 80L80 512c-44.2 0-80-35.8-80-80L0 176z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 512 512"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 576 512"><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 512 512"><path d="M195.1 9.5C198.1-5.3 211.2-16 226.4-16l59.8 0c15.2 0 28.3 10.7 31.3 25.5L332 79.5c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9l-29.9 51.8c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5l-59.8 0c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8L73.5 432.3c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7L12.3 185.8c-11.4-10.1-14-26.8-6.5-39.9L35.7 94.1c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8L195.1 9.5zM256.3 336a80 80 0 1 0 -.6-160 80 80 0 1 0 .6 160z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 512 512"><path d="M32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 224zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384z"/></symbol>
+<symbol id="i-xmark" viewBox="0 0 384 512"><path d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 576 512"><path d="M48 195.8l209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1C309 34.1 298.6 32 288 32s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160L0 456c0 13.3 10.7 24 24 24s24-10.7 24-24l0-260.2zm48 71.7L96 384c0 53 86 96 192 96s192-43 192-96l0-116.6-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></symbol>
+<symbol id="i-certificate" viewBox="0 0 576 512"><path d="M239.2-8c-6.1-6.2-15-8.7-23.4-6.4S200.9-5.6 198.8 2.8L183.5 63c-1.1 4.4-5.6 7-9.9 5.7L113.8 51.9c-8.4-2.4-17.4 0-23.5 6.1s-8.5 15.1-6.1 23.5l16.9 59.8c1.2 4.3-1.4 8.8-5.7 9.9L35.1 166.5c-8.4 2.1-15 8.7-17.3 17.1s.2 17.3 6.4 23.4l44.5 43.3c3.2 3.1 3.2 8.3 0 11.5L24.3 305.1c-6.2 6.1-8.7 15-6.4 23.4s8.9 14.9 17.3 17.1l60.2 15.3c4.4 1.1 7 5.6 5.7 9.9L84.2 430.5c-2.4 8.4 0 17.4 6.1 23.5s15.1 8.5 23.5 6.1l59.8-16.9c4.3-1.2 8.8 1.4 9.9 5.7l15.3 60.2c2.1 8.4 8.7 15 17.1 17.3s17.3-.2 23.4-6.4l43.3-44.5c3.1-3.2 8.3-3.2 11.5 0L337.3 520c6.1 6.2 15 8.7 23.4 6.4s14.9-8.9 17.1-17.3L393.1 449c1.1-4.4 5.6-7 9.9-5.7l59.8 16.9c8.4 2.4 17.4 0 23.5-6.1s8.5-15.1 6.1-23.5l-16.9-59.8c-1.2-4.3 1.4-8.8 5.7-9.9l60.2-15.3c8.4-2.1 15-8.7 17.3-17.1s-.2-17.4-6.4-23.4l-44.5-43.3c-3.2-3.1-3.2-8.3 0-11.5l44.5-43.3c6.2-6.1 8.7-15 6.4-23.4s-8.9-14.9-17.3-17.1l-60.2-15.3c-4.4-1.1-7-5.6-5.7-9.9l16.9-59.8c2.4-8.4 0-17.4-6.1-23.5s-15.1-8.5-23.5-6.1L403 68.8c-4.3 1.2-8.8-1.4-9.9-5.7L377.8 2.8c-2.1-8.4-8.7-15-17.1-17.3s-17.3 .2-23.4 6.4L294 36.5c-3.1 3.2-8.3 3.2-11.5 0L239.2-8z"/></symbol>
+<symbol id="i-laptop-code" viewBox="0 0 640 512"><path d="M64 96c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 240-64 0 0-240-384 0 0 240-64 0 0-240zM0 403.2C0 392.6 8.6 384 19.2 384l601.6 0c10.6 0 19.2 8.6 19.2 19.2 0 42.4-34.4 76.8-76.8 76.8L76.8 480C34.4 480 0 445.6 0 403.2zM281 209l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-48-48c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM393 175l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol>
+<symbol id="i-headset" viewBox="0 0 448 512"><path d="M224 64c-79 0-144.7 57.3-157.7 132.7 9.3-3 19.3-4.7 29.7-4.7l16 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0c-53 0-96-43-96-96l0-64C0 100.3 100.3 0 224 0S448 100.3 448 224l0 168.1c0 66.3-53.8 120-120.1 120l-87.9-.1-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 0 40 0c39.8 0 72-32.2 72-72l0-20.9c-14.1 8.2-30.5 12.8-48 12.8l-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48l16 0c10.4 0 20.3 1.6 29.7 4.7-13-75.3-78.6-132.7-157.7-132.7z"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 384 512"><path d="M292.9 384c7.3-22.3 21.9-42.5 38.4-59.9 32.7-34.4 52.7-80.9 52.7-132.1 0-106-86-192-192-192S0 86 0 192c0 51.2 20 97.7 52.7 132.1 16.5 17.4 31.2 37.6 38.4 59.9l201.7 0zM288 432l-192 0 0 16c0 44.2 35.8 80 80 80l32 0c44.2 0 80-35.8 80-80l0-16zM184 112c-39.8 0-72 32.2-72 72 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3 53.7-120 120-120 13.3 0 24 10.7 24 24s-10.7 24-24 24z"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 512 512"><path d="M128 320L24.5 320c-24.9 0-40.2-27.1-27.4-48.5L50 183.3C58.7 168.8 74.3 160 91.2 160l95 0c76.1-128.9 189.6-135.4 265.5-124.3 12.8 1.9 22.8 11.9 24.6 24.6 11.1 75.9 4.6 189.4-124.3 265.5l0 95c0 16.9-8.8 32.5-23.3 41.2l-88.2 52.9c-21.3 12.8-48.5-2.6-48.5-27.4L192 384c0-35.3-28.7-64-64-64l-.1 0zM400 160a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 384 512"><path d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3 160 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-370.7 105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 448 512"><path d="M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z"/></symbol>
+<symbol id="i-check" viewBox="0 0 448 512"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></symbol>
+<symbol id="i-comments" viewBox="0 0 576 512"><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"/></symbol>
+<symbol id="i-users" viewBox="0 0 640 512"><path d="M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208zM96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144zM0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4-32.9 36.8-52.9 85.4-52.9 138.6l0 16c0 11.4 2.4 22.2 6.7 32L32 480c-17.7 0-32-14.3-32-32l0-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32l0-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128l0 32c0 17.7-14.3 32-32 32l-86.7 0zM472 160a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zM160 432c0-88.4 71.6-160 160-160s160 71.6 160 160l0 16c0 17.7-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32l0-16z"/></symbol>
+<symbol id="i-brain" viewBox="0 0 512 512"><path d="M120 56c0-30.9 25.1-56 56-56l24 0c17.7 0 32 14.3 32 32l0 448c0 17.7-14.3 32-32 32l-32 0c-29.8 0-54.9-20.4-62-48-.7 0-1.3 0-2 0-44.2 0-80-35.8-80-80 0-18 6-34.6 16-48-19.4-14.6-32-37.8-32-64 0-30.9 17.6-57.8 43.2-71.1-7.1-12-11.2-26-11.2-40.9 0-44.2 35.8-80 80-80l0-24zm272 0l0 24c44.2 0 80 35.8 80 80 0 15-4.1 29-11.2 40.9 25.7 13.3 43.2 40.1 43.2 71.1 0 26.2-12.6 49.4-32 64 10 13.4 16 30 16 48 0 44.2-35.8 80-80 80-.7 0-1.3 0-2 0-7.1 27.6-32.2 48-62 48l-32 0c-17.7 0-32-14.3-32-32l0-448c0-17.7 14.3-32 32-32l24 0c30.9 0 56 25.1 56 56z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64L72 128c-13.3 0-24-10.7-24-24S58.7 80 72 80l384 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L64 32zM416 256a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+<symbol id="i-magnifying-glass-plus" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376C296.3 401.1 253.9 416 208 416 93.1 416 0 322.9 0 208S93.1 0 208 0 416 93.1 416 208zM208 112c-13.3 0-24 10.7-24 24l0 48-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l48 0 0 48c0 13.3 10.7 24 24 24s24-10.7 24-24l0-48 48 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0 0-48c0-13.3-10.7-24-24-24z"/></symbol>
+</svg>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="cloud-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-    </button>
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#topo" class="logo" aria-label="Picinin.dev, voltar ao topo">&lt;Picinin<span>.dev</span>/&gt;</a>
 
-    <div class="cloud-menu-overlay" id="cloud-menu">
-        <div class="cloud-backdrop" id="cloud-backdrop"></div>
-        <div class="cloud-body">
-            <div class="cloud-wave-layer layer-3" aria-hidden="true">
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#e5e7eb" fill-opacity="0.5" d="M0,32L60,42.7C120,53,240,75,360,74.7C480,75,600,53,720,48C840,43,960,53,1080,64C1200,75,1320,85,1380,90.7L1440,96L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0C0,0,0,0,0,0Z"></path></svg>
-            </div>
-            <div class="cloud-wave-layer layer-2" aria-hidden="true">
-                <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#f3f4f6" fill-opacity="0.8" d="M0,64L60,58.7C120,53,240,43,360,48C480,53,600,75,720,74.7C840,75,960,53,1080,42.7C1200,32,1320,32,1380,32L1440,32L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0C0,0,0,0,0,0Z"></path></svg>
-            </div>
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#stack">Stack</a>
+                <a href="#trajetoria">Trajetória</a>
+                <a href="#certificados">Certificados</a>
+                <a href="#contato">Contato</a>
+            </nav>
 
-            <div class="cloud-body-content">
-                <div class="cloud-container">
-                    <nav class="menu-navigation" aria-label="Navegação principal">
-                        <a href="#sobre" class="menu-link">Sobre</a>
-                        <a href="#trajetoria" class="menu-link">Trajetória</a>
-                        <a href="#tecnologias" class="menu-link">Techs</a>
-                        <a href="#projetos" class="menu-link">Projetos</a>
-                        <a href="#certificados" class="menu-link">Certificados</a>
-                        <a href="#contato" class="menu-link">Contato</a>
-                    </nav>
-
-                    <div class="menu-vertical-divider" aria-hidden="true"></div>
-
-                    <div class="menu-settings">
-                        <h2 class="menu-settings-title">Aparência</h2>
-                        <button class="theme-toggle-btn" id="theme-toggle" aria-pressed="false">
-                            <i class="fas fa-moon" aria-hidden="true"></i> <span>Modo Escuro</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <header class="static-logo-container">
-        <a href="#" class="logo" aria-label="Picinin.dev, voltar ao topo">
-            &lt;Picinin<span>.dev</span>/&gt;
-        </a>
-    </header>
-
-    <main id="conteudo">
-
-    <section class="hero" aria-label="Apresentação">
-        <div class="hero-container container">
-            <div class="hero-content" data-reveal="right">
-                <span class="subtitle">Disponível para novos projetos</span>
-                <h1>
-                    Criando experiências digitais
-                    <span class="gradient-text">memoráveis</span>
-                </h1>
-                <p>Técnico em Informática pelo CEAP e futuro aluno de Engenharia de Software. Desenvolvo sites, sistemas web e aplicações em Java.</p>
-                <div class="hero-btns">
-                    <a href="#projetos" class="btn-primary">Ver Projetos</a>
-                    <a href="#contato" class="btn-secondary">Vamos conversar</a>
-                </div>
-            </div>
-
-            <div class="hero-image-wrapper" data-reveal="left">
-                <div class="rainbow-tracks-container" aria-hidden="true"></div>
-
-                <div class="avatar-holder">
-                    <img src="avatar.jpg" class="hero-avatar" alt="Avatar 3D de Filipe Picinin" width="170" height="170" fetchpriority="high">
-                </div>
-
-                <button id="config-btn" class="config-gear-btn" aria-label="Ajustar efeito visual" title="Ajustar efeito visual" aria-haspopup="dialog">
-                    <i class="fas fa-cog" aria-hidden="true"></i>
+            <div class="header-actions">
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Alternar entre tema claro e escuro" aria-pressed="false">
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+                <a href="#contato" class="btn btn-primary btn-sm">Fale comigo</a>
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section id="sobre" class="container" data-reveal="up">
-        <div class="about-grid">
-            <div class="about-text">
-                <h2>Sobre Mim</h2>
-                <p>
-                    Olá! Sou o Filipe, desenvolvedor apaixonado por tecnologia e por resolver problemas com código limpo e eficiente. Me formei no curso técnico de Informática do CEAP, trabalho com suporte de TI e, em paralelo, crio sites e sistemas web para pequenos negócios.
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="btn btn-primary">Fale comigo</a>
+    </div>
+
+    <main id="conteudo">
+
+        <section class="hero" id="topo" aria-label="Apresentação">
+            <div class="container hero-container">
+                <div class="hero-content" data-reveal="right">
+                    <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Disponível para novos projetos</span>
+                    <h1>Construo sites e sistemas web <span class="gradient-text">que funcionam de verdade</span>.</h1>
+                    <p class="hero-lead">Técnico em Informática pelo CEAP e futuro aluno de Engenharia de Software. Desenvolvo aplicações com Java, JavaScript, React e Node.js.</p>
+                    <div class="hero-btns">
+                        <a href="#projetos" class="btn btn-primary">Ver projetos <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                        <a href="#contato" class="btn btn-secondary">Vamos conversar</a>
+                    </div>
+                    <ul class="hero-stack" aria-label="Principais tecnologias">
+                        <li>Java</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>Supabase</li>
+                    </ul>
+                </div>
+
+                <div class="hero-image-wrapper" data-reveal="left">
+                    <div class="rainbow-tracks-container" aria-hidden="true"></div>
+                    <div class="avatar-holder">
+                        <img src="avatar.webp" class="hero-avatar" alt="Avatar 3D de Filipe Picinin" width="170" height="170" fetchpriority="high">
+                    </div>
+                    <button type="button" id="config-btn" class="icon-btn config-gear-btn" aria-label="Ajustar efeito visual" title="Ajustar efeito visual" aria-haspopup="dialog">
+                        <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="section">
+            <div class="container about-grid" data-reveal="up">
+                <div class="about-text">
+                    <span class="eyebrow">Sobre</span>
+                    <h2 class="section-title">Código limpo, entregas que resolvem problemas reais</h2>
+                    <p>Olá! Sou o Filipe, desenvolvedor apaixonado por tecnologia e por resolver problemas com código limpo e eficiente. Me formei no curso técnico de Informática do CEAP, trabalho com suporte de TI e, em paralelo, crio sites e sistemas web para pequenos negócios.</p>
+                    <p>Trabalho com Java, JavaScript, React, Node.js e Supabase, tenho inglês avançado (B2) e começo Engenharia de Software na Faculdade Impacta em 2027.1.</p>
+                </div>
+                <dl class="stats">
+                    <div class="stat"><dt>Anos de curso técnico</dt><dd>+3</dd></div>
+                    <div class="stat"><dt>Projetos publicados</dt><dd>+6</dd></div>
+                    <div class="stat"><dt>Certificações e cursos</dt><dd>5</dd></div>
+                    <div class="stat"><dt>Inglês (5 anos de curso)</dt><dd>B2</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="projetos" class="section">
+            <div class="container">
+                <div class="section-head" data-reveal="up">
+                    <span class="eyebrow">Projetos</span>
+                    <h2 class="section-title">Projetos em destaque</h2>
+                    <p class="section-lead">Sistemas, sites e apresentações que construí do zero, com o código aberto no GitHub.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media"><img src="projeto-nexus.webp" alt="Tela de entrada do Nexus Fitness" width="960" height="600" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <span class="project-category">SaaS / Gestão de academias</span>
+                            <h3>Nexus Fitness</h3>
+                            <p>Painel para gestores de academia com manutenção preditiva das máquinas (CAPEX Guard): alertas de revisão no painel, e-mail e WhatsApp, histórico de custos e ordens de serviço, além de compras coletivas de insumos.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>LocalStorage</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-primary btn-sm" href="https://picininf.github.io/Nexus/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Demo<span class="sr-only"> do Nexus Fitness</span></a>
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/Nexus" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> do Nexus Fitness</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media"><img src="projeto-clifi-studios.webp" alt="Página inicial do Clifi Studios" width="960" height="482" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <span class="project-category">Agendamentos / Audiovisual</span>
+                            <h3>Clifi Studios</h3>
+                            <p>Site de agendamentos para a área audiovisual, com controle financeiro e de horários, integração automática com planilha e com o Supabase.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-primary btn-sm" href="https://picininf.github.io/clifi-studios/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Demo<span class="sr-only"> do Clifi Studios</span></a>
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/clifi-studios" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> do Clifi Studios</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media project-media--placeholder" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></div>
+                        <div class="project-body">
+                            <span class="project-category">Full stack / Finanças</span>
+                            <h3>Oule App: planejamento financeiro</h3>
+                            <p>App de gestão financeira pessoal acompanhado por um planejador: Open Finance (Pluggy), importação de extratos, faturas de cartão, plano anual, aposentadoria e assistente no WhatsApp. Também gera app Android.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>Vite</li><li>Node.js</li><li>Supabase</li><li>Capacitor</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/Oule-comercial" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> do Oule App</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media"><img src="projeto-zenix-dev.webp" alt="Página inicial do site da Zenix Dev" width="960" height="600" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <span class="project-category">Site institucional / Negócio próprio</span>
+                            <h3>Zenix Dev</h3>
+                            <p>Site da minha marca de criação de sites e sistemas sob medida: serviços, diferenciais, etapas de trabalho, dúvidas frequentes e formulário que abre o contato direto pelo WhatsApp.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsivo</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/ZenixDev" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> da Zenix Dev</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media"><img src="projeto-nozama.webp" alt="Capa da apresentação da Nozama Tech" width="960" height="600" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <span class="project-category">Trabalho acadêmico / Logística</span>
+                            <h3>Nozama Tech</h3>
+                            <p>Apresentação interativa em slides de um e-commerce 1P de periféricos: catálogo, riscos logísticos do setor e as soluções propostas para cada um, com navegação por teclado.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-primary btn-sm" href="https://picininf.github.io/Nozama/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Demo<span class="sr-only"> da Nozama Tech</span></a>
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/Nozama" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> da Nozama Tech</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-reveal="up">
+                        <div class="project-media"><img src="projeto-movecontrol.webp" alt="Página do projeto MoveControl" width="960" height="479" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <span class="project-category">Acessibilidade / Feira de ciências</span>
+                            <h3>MoveControl</h3>
+                            <p>Página que apresenta um projeto desenvolvido para a feira de ciências da ONG CEAP, com o objetivo de ajudar pessoas com deficiência.</p>
+                            <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            <div class="project-links">
+                                <a class="btn btn-primary btn-sm" href="https://picininf.github.io/MoveControl/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-up-right-from-square"/></svg> Demo<span class="sr-only"> do MoveControl</span></a>
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/picininf/MoveControl" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código<span class="sr-only"> do MoveControl</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="projects-more">
+                    <a href="https://github.com/picininf?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Ver todos no GitHub</a>
                 </p>
-                <p>
-                    Trabalho com Java, JavaScript, React, Node.js e Supabase, tenho inglês avançado (B2) e começo Engenharia de Software na Faculdade Impacta em 2027.1.
-                </p>
             </div>
-            <div class="about-stats">
-                <div class="stat-card">
-                    <h3>+3</h3>
-                    <p>Anos de curso técnico</p>
+        </section>
+
+        <section id="stack" class="section section--alt">
+            <div class="container">
+                <div class="section-head section-head--center" data-reveal="up">
+                    <span class="eyebrow">Stack</span>
+                    <h2 class="section-title">Tecnologias com as quais trabalho</h2>
                 </div>
-                <div class="stat-card">
-                    <h3>+6</h3>
-                    <p>Projetos publicados</p>
-                </div>
-                <div class="stat-card">
-                    <h3>5</h3>
-                    <p>Certificações e cursos</p>
-                </div>
-                <div class="stat-card">
-                    <h3>B2</h3>
-                    <p>Inglês (5 anos de curso)</p>
+                <div class="stack-grid" data-reveal="up">
+                    <div class="stack-group">
+                        <h3>Linguagens</h3>
+                        <ul><li>Java</li><li>JavaScript</li><li>Python</li><li>C++</li></ul>
+                    </div>
+                    <div class="stack-group">
+                        <h3>Front-end</h3>
+                        <ul><li>HTML5</li><li>CSS3</li><li>React</li><li>Vite</li><li>Design responsivo</li></ul>
+                    </div>
+                    <div class="stack-group">
+                        <h3>Back-end e dados</h3>
+                        <ul><li>Node.js</li><li>Express</li><li>Supabase</li><li>JDBC</li></ul>
+                    </div>
+                    <div class="stack-group">
+                        <h3>Ferramentas</h3>
+                        <ul><li>Git e GitHub</li><li>GitHub Pages</li><li>Capacitor</li><li>Power BI</li></ul>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="trajetoria" class="container" data-reveal="up">
-        <h2 class="center-title">Minha Trajetória</h2>
-        <ol class="timeline">
-            <li class="timeline-item">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2023 – 2025</span>
-                    <h3>Curso Técnico em Informática</h3>
-                    <span class="timeline-place">CEAP</span>
-                    <p>Base em lógica de programação, Java, bancos de dados e desenvolvimento web, com a conclusão do curso técnico. O ensino médio foi concluído no Colégio Elite.</p>
+        <section id="trajetoria" class="section">
+            <div class="container">
+                <div class="section-head section-head--center" data-reveal="up">
+                    <span class="eyebrow">Trajetória</span>
+                    <h2 class="section-title">Minha carreira até aqui</h2>
                 </div>
-            </li>
-            <li class="timeline-item">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-certificate"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2025</span>
-                    <h3>Certificações Oracle e JobReady</h3>
-                    <span class="timeline-place">Oracle / Oracle Academy / Wadhwani Foundation</span>
-                    <p>Oracle Certified Associate Java SE 8 Programmer, Java Fundamentals, Java Programming e o JobReady (competências para empregabilidade).</p>
-                </div>
-            </li>
-            <li class="timeline-item">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2026</span>
-                    <h3>Primeiros projetos e clientes</h3>
-                    <span class="timeline-place">Projetos próprios e freelance</span>
-                    <p>Publiquei no GitHub o Clifi Studios, o MoveControl, a Nozama Tech, o Nexus Fitness e o Oule App. Também comecei a criar sites e sistemas para microempresas.</p>
-                </div>
-            </li>
-            <li class="timeline-item">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-headset"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2026 – atual</span>
-                    <h3>Estagiário de Helpdesk (TI)</h3>
-                    <span class="timeline-place">CEAP</span>
-                    <p>Suporte a usuários, manutenção de computadores e notebooks, controle de estoque de máquinas e chamados no GLPI.</p>
-                </div>
-            </li>
-            <li class="timeline-item">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-lightbulb"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2026</span>
-                    <h3>FIAP: Soluções Tecnológicas Emergentes</h3>
-                    <span class="timeline-place">FIAP, Nano Courses</span>
-                    <p>Curso de 40 horas sobre tendências e inovações tecnológicas do mercado de TI.</p>
-                </div>
-            </li>
-            <li class="timeline-item timeline-item--future">
-                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-rocket"></i></span>
-                <div class="timeline-card">
-                    <span class="timeline-date">2027.1</span>
-                    <h3>Engenharia de Software</h3>
-                    <span class="timeline-place">Faculdade Impacta</span>
-                    <p>Próximo passo: o bacharelado em Engenharia de Software, com início no primeiro semestre de 2027.</p>
-                </div>
-            </li>
-        </ol>
-    </section>
-
-    <section id="tecnologias" class="tech-section">
-        <div class="container" data-reveal="up">
-            <h2 class="center-title">Minha Stack Tecnológica</h2>
-            <ul class="tech-grid" role="list">
-                <li class="tech-card">
-                    <i class="fab fa-html5" aria-hidden="true"></i>
-                    <span>HTML5</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-css3-alt" aria-hidden="true"></i>
-                    <span>CSS3</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-js" aria-hidden="true"></i>
-                    <span>JavaScript</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-react" aria-hidden="true"></i>
-                    <span>React.js</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-node-js" aria-hidden="true"></i>
-                    <span>Node.js</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fas fa-database" aria-hidden="true"></i>
-                    <span>Supabase</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-git-alt" aria-hidden="true"></i>
-                    <span>Git &amp; GitHub</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fab fa-python" aria-hidden="true"></i>
-                    <span>Python</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fa-brands fa-java" aria-hidden="true"></i>
-                    <span>Java</span>
-                </li>
-                <li class="tech-card">
-                    <i class="fas fa-code" aria-hidden="true"></i>
-                    <span>C++</span>
-                </li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="soft-skills" class="container" data-reveal="up">
-        <h2 class="center-title">Soft Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-icon" aria-hidden="true">
-                    <i class="fas fa-comments"></i>
-                </div>
-                <h3>Comunicação Assertiva</h3>
-                <p>Facilidade para explicar conceitos técnicos de forma clara e alinhar expectativas em equipe.</p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-icon" aria-hidden="true">
-                    <i class="fas fa-lightbulb"></i>
-                </div>
-                <h3>Resolução de Problemas</h3>
-                <p>Foco em encontrar soluções eficientes, analíticas e escaláveis para desafios complexos.</p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-icon" aria-hidden="true">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>Trabalho em Equipe</h3>
-                <p>Colaboração ativa, escuta empática e facilidade para trabalhar com metodologias ágeis (Scrum/Kanban).</p>
-            </div>
-
-            <div class="skill-card">
-                <div class="skill-icon" aria-hidden="true">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>Aprendizado Contínuo</h3>
-                <p>Autonomia e curiosidade constante para aprender novas tecnologias e boas práticas de mercado.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projetos" class="container" data-reveal="up">
-        <h2 class="center-title">Projetos em Destaque</h2>
-        <div class="projects-grid">
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="projeto-nexus.jpg" alt="Tela de entrada do Nexus Fitness" width="960" height="600" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <a href="https://picininf.github.io/Nexus/" target="_blank" rel="noopener noreferrer" aria-label="Demo do Nexus Fitness"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Demo</a>
-                        <a href="https://github.com/picininf/Nexus" target="_blank" rel="noopener noreferrer" aria-label="Código do Nexus Fitness no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">SaaS / Gestão de Academias</span>
-                    <h3>Nexus Fitness</h3>
-                    <p>Painel para gestores de academia com manutenção preditiva das máquinas (CAPEX Guard): alertas de revisão no painel, e-mail e WhatsApp, histórico de custos e ordens de serviço, além de compras coletivas de insumos.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>LocalStorage</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="projeto-nozama.jpg" alt="Capa da apresentação da Nozama Tech" width="960" height="600" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <a href="https://picininf.github.io/Nozama/" target="_blank" rel="noopener noreferrer" aria-label="Demo da Nozama Tech"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Demo</a>
-                        <a href="https://github.com/picininf/Nozama" target="_blank" rel="noopener noreferrer" aria-label="Código da Nozama Tech no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Trabalho Acadêmico / Logística</span>
-                    <h3>Nozama Tech</h3>
-                    <p>Apresentação interativa em slides de um e-commerce 1P de periféricos: catálogo, riscos logísticos do setor e as soluções propostas para cada um, com navegação por teclado.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="projeto-clifi-studios.jpg" alt="Página inicial do Clifi Studios" width="960" height="482" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <a href="https://picininf.github.io/clifi-studios/" target="_blank" rel="noopener noreferrer" aria-label="Demo do Clifi Studios"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Demo</a>
-                        <a href="https://github.com/picininf/clifi-studios" target="_blank" rel="noopener noreferrer" aria-label="Código do Clifi Studios no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Agendamentos / Audiovisual</span>
-                    <h3>Clifi Studios</h3>
-                    <p>Site de agendamentos para a área audiovisual, com controle financeiro e de horários, integração automática com planilha e com o Supabase.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Supabase</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="projeto-movecontrol.jpg" alt="Página do projeto MoveControl" width="960" height="479" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <a href="https://picininf.github.io/MoveControl/" target="_blank" rel="noopener noreferrer" aria-label="Demo do MoveControl"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Demo</a>
-                        <a href="https://github.com/picininf/MoveControl" target="_blank" rel="noopener noreferrer" aria-label="Código do MoveControl no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Acessibilidade / Feira de Ciências</span>
-                    <h3>MoveControl</h3>
-                    <p>Página que apresenta um projeto desenvolvido para a feira de ciências da ONG CEAP, com o objetivo de ajudar pessoas com deficiência.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image">
-                    <img src="projeto-zenix-dev.jpg" alt="Página inicial do site da Zenix Dev" width="960" height="600" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <a href="https://github.com/picininf/ZenixDev" target="_blank" rel="noopener noreferrer" aria-label="Código do site da Zenix Dev no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                    </div>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Site Institucional / Negócio Próprio</span>
-                    <h3>Zenix Dev</h3>
-                    <p>Site da minha marca de criação de sites e sistemas sob medida: serviços, diferenciais, etapas de trabalho, dúvidas frequentes e formulário que abre o contato direto pelo WhatsApp.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Responsivo</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card">
-                <div class="project-image project-image--placeholder" aria-hidden="true">
-                    <i class="fas fa-wallet"></i>
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Full Stack / Finanças</span>
-                    <h3>Oule App: Planejamento Financeiro</h3>
-                    <p>App de gestão financeira pessoal acompanhado por um planejador: Open Finance (Pluggy), importação de extratos, faturas de cartão, plano anual, aposentadoria e assistente no WhatsApp. Também gera app Android.</p>
-                    <div class="project-tags">
-                        <span>React</span>
-                        <span>Vite</span>
-                        <span>Node.js</span>
-                        <span>Supabase</span>
-                        <span>Capacitor</span>
-                    </div>
-                    <a class="project-link" href="https://github.com/picininf/Oule-comercial" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Ver código</a>
-                </div>
-            </article>
-
-        </div>
-        <p class="projects-more">
-            <a href="https://github.com/picininf?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fab fa-github" aria-hidden="true"></i> Ver todos no GitHub</a>
-        </p>
-    </section>
-
-    <section id="certificados" class="section-spacing">
-        <div class="container" data-reveal="up">
-            <h2 class="center-title">Certificações e Cursos</h2>
-
-            <div class="certificates-grid">
-
-                <article class="cert-card">
-                    <div class="cert-image-wrapper">
-                        <button type="button" class="cert-zoom" data-full="cert-oracle-java-se8.jpg" data-alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" aria-label="Ampliar: Certificado Oracle Certified Associate, Java SE 8 Programmer">
-                            <img src="cert-oracle-java-se8.jpg" alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" width="800" height="451" loading="lazy" decoding="async">
-                        </button>
-                        <span class="cert-badge">2025</span>
-                    </div>
-                    <div class="cert-content">
-                        <span class="cert-issuer">Oracle / CEAP</span>
-                        <h3>Oracle Certified Associate, Java SE 8 Programmer</h3>
-                        <p class="cert-desc">
-                            Certificação reconhecida internacionalmente comprovando domínio em estrutura de código Java, Orientação a Objetos, tratamento de exceções, vetores, matrizes e JDBC.
-                        </p>
-                        <div class="cert-footer">
-                            <span class="cert-tag">Java SE 8</span>
-                            <span class="cert-tag">JDBC</span>
-                            <span class="cert-tag">POO</span>
+                <ol class="timeline" data-reveal="up">
+                    <li class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-graduation-cap"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2023 – 2025</span>
+                            <h3>Curso Técnico em Informática</h3>
+                            <span class="timeline-place">CEAP</span>
+                            <p>Base em lógica de programação, Java, bancos de dados e desenvolvimento web, com a conclusão do curso técnico. O ensino médio foi concluído no Colégio Elite.</p>
                         </div>
-                    </div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-image-wrapper">
-                        <button type="button" class="cert-zoom" data-full="cert-java-fundamentals.jpg" data-alt="Certificado Java Fundamentals, Oracle Academy" aria-label="Ampliar: Certificado Java Fundamentals, Oracle Academy">
-                            <img src="cert-java-fundamentals.jpg" alt="Certificado Java Fundamentals, Oracle Academy" width="800" height="616" loading="lazy" decoding="async">
-                        </button>
-                        <span class="cert-badge">2025</span>
-                    </div>
-                    <div class="cert-content">
-                        <span class="cert-issuer">Oracle Academy</span>
-                        <h3>Java Fundamentals</h3>
-                        <p class="cert-desc">
-                            Conclusão satisfatória de todo o programa acadêmico de conceitos fundamentais da linguagem Java, lógica de programação e algoritmos.
-                        </p>
-                        <div class="cert-footer">
-                            <span class="cert-tag">Java</span>
-                            <span class="cert-tag">Algoritmos</span>
-                            <span class="cert-tag">Lógica</span>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-certificate"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2025</span>
+                            <h3>Certificações Oracle e JobReady</h3>
+                            <span class="timeline-place">Oracle / Oracle Academy / Wadhwani Foundation</span>
+                            <p>Oracle Certified Associate Java SE 8 Programmer, Java Fundamentals, Java Programming e o JobReady (competências para empregabilidade).</p>
                         </div>
-                    </div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-image-wrapper">
-                        <button type="button" class="cert-zoom" data-full="cert-java-programming.jpg" data-alt="Certificado Java Programming, Oracle Academy" aria-label="Ampliar: Certificado Java Programming, Oracle Academy">
-                            <img src="cert-java-programming.jpg" alt="Certificado Java Programming, Oracle Academy" width="800" height="619" loading="lazy" decoding="async">
-                        </button>
-                        <span class="cert-badge">2025</span>
-                    </div>
-                    <div class="cert-content">
-                        <span class="cert-issuer">Oracle Academy</span>
-                        <h3>Java Programming</h3>
-                        <p class="cert-desc">
-                            Especialização prática avançada no desenvolvimento de aplicações robustas e estruturadas utilizando padrões e bibliotecas Java.
-                        </p>
-                        <div class="cert-footer">
-                            <span class="cert-tag">Java SE</span>
-                            <span class="cert-tag">Dev Software</span>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-laptop-code"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2026</span>
+                            <h3>Primeiros projetos e clientes</h3>
+                            <span class="timeline-place">Projetos próprios e freelance</span>
+                            <p>Publiquei no GitHub o Clifi Studios, o MoveControl, a Nozama Tech, o Nexus Fitness e o Oule App. Também comecei a criar sites e sistemas para microempresas.</p>
                         </div>
-                    </div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-image-wrapper">
-                        <button type="button" class="cert-zoom" data-full="cert-fiap-emergentes.jpg" data-alt="Certificado Soluções Tecnológicas Emergentes, FIAP" aria-label="Ampliar: Certificado Soluções Tecnológicas Emergentes, FIAP">
-                            <img src="cert-fiap-emergentes.jpg" alt="Certificado Soluções Tecnológicas Emergentes, FIAP" width="800" height="565" loading="lazy" decoding="async">
-                        </button>
-                        <span class="cert-badge">2026</span>
-                    </div>
-                    <div class="cert-content">
-                        <span class="cert-issuer">FIAP - Nano Courses</span>
-                        <h3>Soluções Tecnológicas Emergentes</h3>
-                        <p class="cert-desc">
-                            Curso de 40 horas focado nas principais tendências e inovações tecnológicas emergentes do mercado de TI.
-                        </p>
-                        <div class="cert-footer">
-                            <span class="cert-tag">40h</span>
-                            <span class="cert-tag">Inovação</span>
-                            <span class="cert-tag">Tecnologias Emergentes</span>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-lightbulb"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2026</span>
+                            <h3>FIAP: Soluções Tecnológicas Emergentes</h3>
+                            <span class="timeline-place">FIAP, Nano Courses</span>
+                            <p>Curso de 40 horas sobre tendências e inovações tecnológicas do mercado de TI.</p>
                         </div>
-                    </div>
-                </article>
-
-                <article class="cert-card">
-                    <div class="cert-image-wrapper">
-                        <button type="button" class="cert-zoom" data-full="cert-jobready.jpg" data-alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" aria-label="Ampliar: Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation">
-                            <img src="cert-jobready.jpg" alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" width="781" height="555" loading="lazy" decoding="async">
-                        </button>
-                        <span class="cert-badge">2025</span>
-                    </div>
-                    <div class="cert-content">
-                        <span class="cert-issuer">Wadhwani Foundation</span>
-                        <h3>JobReady: Competências para Empregabilidade (79 horas)</h3>
-                        <p class="cert-desc">
-                            Certificado de conclusão do nível básico em competências para empregabilidade.
-                        </p>
-                        <div class="cert-footer">
-                            <span class="cert-tag">Ética</span>
-                            <span class="cert-tag">Liderança</span>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-headset"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2026 – atual</span>
+                            <h3>Estagiário de Helpdesk (TI)</h3>
+                            <span class="timeline-place">CEAP</span>
+                            <p>Suporte a usuários, manutenção de computadores e notebooks, controle de estoque de máquinas e chamados no GLPI.</p>
                         </div>
-                    </div>
-                </article>
-
+                    </li>
+                    <li class="timeline-item timeline-item--future">
+                        <span class="timeline-dot" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2027.1</span>
+                            <h3>Engenharia de Software</h3>
+                            <span class="timeline-place">Faculdade Impacta</span>
+                            <p>Próximo passo: o bacharelado em Engenharia de Software, com início no primeiro semestre de 2027.</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="certificados" class="section section--alt">
+            <div class="container">
+                <div class="section-head" data-reveal="up">
+                    <span class="eyebrow">Certificados</span>
+                    <h2 class="section-title">Certificações e cursos</h2>
+                    <p class="section-lead">Clique em um certificado para ampliar.</p>
+                </div>
+
+                <div class="certificates-grid">
+                    <article class="cert-card" data-reveal="up">
+                        <div class="cert-image-wrapper">
+                            <button type="button" class="cert-zoom" data-full="cert-oracle-java-se8.webp" data-alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" aria-label="Ampliar: Certificado Oracle Certified Associate, Java SE 8 Programmer">
+                                <img src="cert-oracle-java-se8.webp" alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" width="800" height="451" loading="lazy" decoding="async">
+                                <span class="cert-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-magnifying-glass-plus"/></svg></span>
+                            </button>
+                            <span class="cert-badge">2025</span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="cert-issuer">Oracle / CEAP</span>
+                            <h3>Oracle Certified Associate, Java SE 8 Programmer</h3>
+                            <p class="cert-desc">Certificação reconhecida internacionalmente comprovando domínio em estrutura de código Java, Orientação a Objetos, tratamento de exceções, vetores, matrizes e JDBC.</p>
+                            <ul class="tags" aria-label="Tópicos"><li>Java SE 8</li><li>JDBC</li><li>POO</li></ul>
+                        </div>
+                    </article>
+                    <article class="cert-card" data-reveal="up">
+                        <div class="cert-image-wrapper">
+                            <button type="button" class="cert-zoom" data-full="cert-java-fundamentals.webp" data-alt="Certificado Java Fundamentals, Oracle Academy" aria-label="Ampliar: Certificado Java Fundamentals, Oracle Academy">
+                                <img src="cert-java-fundamentals.webp" alt="Certificado Java Fundamentals, Oracle Academy" width="800" height="616" loading="lazy" decoding="async">
+                                <span class="cert-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-magnifying-glass-plus"/></svg></span>
+                            </button>
+                            <span class="cert-badge">2025</span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="cert-issuer">Oracle Academy</span>
+                            <h3>Java Fundamentals</h3>
+                            <p class="cert-desc">Conclusão satisfatória de todo o programa acadêmico de conceitos fundamentais da linguagem Java, lógica de programação e algoritmos.</p>
+                            <ul class="tags" aria-label="Tópicos"><li>Java</li><li>Algoritmos</li><li>Lógica</li></ul>
+                        </div>
+                    </article>
+                    <article class="cert-card" data-reveal="up">
+                        <div class="cert-image-wrapper">
+                            <button type="button" class="cert-zoom" data-full="cert-java-programming.webp" data-alt="Certificado Java Programming, Oracle Academy" aria-label="Ampliar: Certificado Java Programming, Oracle Academy">
+                                <img src="cert-java-programming.webp" alt="Certificado Java Programming, Oracle Academy" width="800" height="619" loading="lazy" decoding="async">
+                                <span class="cert-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-magnifying-glass-plus"/></svg></span>
+                            </button>
+                            <span class="cert-badge">2025</span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="cert-issuer">Oracle Academy</span>
+                            <h3>Java Programming</h3>
+                            <p class="cert-desc">Especialização prática avançada no desenvolvimento de aplicações robustas e estruturadas utilizando padrões e bibliotecas Java.</p>
+                            <ul class="tags" aria-label="Tópicos"><li>Java SE</li><li>Dev Software</li></ul>
+                        </div>
+                    </article>
+                    <article class="cert-card" data-reveal="up">
+                        <div class="cert-image-wrapper">
+                            <button type="button" class="cert-zoom" data-full="cert-fiap-emergentes.webp" data-alt="Certificado Soluções Tecnológicas Emergentes, FIAP" aria-label="Ampliar: Certificado Soluções Tecnológicas Emergentes, FIAP">
+                                <img src="cert-fiap-emergentes.webp" alt="Certificado Soluções Tecnológicas Emergentes, FIAP" width="800" height="565" loading="lazy" decoding="async">
+                                <span class="cert-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-magnifying-glass-plus"/></svg></span>
+                            </button>
+                            <span class="cert-badge">2026</span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="cert-issuer">FIAP - Nano Courses</span>
+                            <h3>Soluções Tecnológicas Emergentes</h3>
+                            <p class="cert-desc">Curso de 40 horas focado nas principais tendências e inovações tecnológicas emergentes do mercado de TI.</p>
+                            <ul class="tags" aria-label="Tópicos"><li>40h</li><li>Inovação</li><li>Tecnologias Emergentes</li></ul>
+                        </div>
+                    </article>
+                    <article class="cert-card" data-reveal="up">
+                        <div class="cert-image-wrapper">
+                            <button type="button" class="cert-zoom" data-full="cert-jobready.webp" data-alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" aria-label="Ampliar: Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation">
+                                <img src="cert-jobready.webp" alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" width="781" height="555" loading="lazy" decoding="async">
+                                <span class="cert-zoom-hint" aria-hidden="true"><svg class="icon"><use href="#i-magnifying-glass-plus"/></svg></span>
+                            </button>
+                            <span class="cert-badge">2025</span>
+                        </div>
+                        <div class="cert-content">
+                            <span class="cert-issuer">Wadhwani Foundation</span>
+                            <h3>JobReady: Competências para Empregabilidade (79 horas)</h3>
+                            <p class="cert-desc">Certificado de conclusão do nível básico em competências para empregabilidade.</p>
+                            <ul class="tags" aria-label="Tópicos"><li>Ética</li><li>Liderança</li></ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="soft-skills" class="section">
+            <div class="container">
+                <div class="section-head section-head--center" data-reveal="up">
+                    <span class="eyebrow">Soft skills</span>
+                    <h2 class="section-title">Como eu trabalho</h2>
+                </div>
+                <div class="skills-grid" data-reveal="up">
+                    <div class="skill-card">
+                        <div class="skill-icon" aria-hidden="true"><svg class="icon"><use href="#i-comments"/></svg></div>
+                        <h3>Comunicação assertiva</h3>
+                        <p>Facilidade para explicar conceitos técnicos de forma clara e alinhar expectativas em equipe.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon" aria-hidden="true"><svg class="icon"><use href="#i-lightbulb"/></svg></div>
+                        <h3>Resolução de problemas</h3>
+                        <p>Foco em encontrar soluções eficientes, analíticas e escaláveis para desafios complexos.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></div>
+                        <h3>Trabalho em equipe</h3>
+                        <p>Colaboração ativa, escuta empática e facilidade para trabalhar com metodologias ágeis (Scrum/Kanban).</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon" aria-hidden="true"><svg class="icon"><use href="#i-brain"/></svg></div>
+                        <h3>Aprendizado contínuo</h3>
+                        <p>Autonomia e curiosidade constante para aprender novas tecnologias e boas práticas de mercado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="section">
+            <div class="container">
+                <div class="contact-card" data-reveal="zoom">
+                    <span class="eyebrow">Contato</span>
+                    <h2>Vamos criar algo incrível juntos?</h2>
+                    <p class="contact-lead">Estou aberto a oportunidades de trabalho, projetos freelance ou apenas a uma conversa sobre desenvolvimento web.</p>
+                    <div class="contact-actions">
+                        <a href="mailto:filipepicinin7@gmail.com" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg> Enviar e-mail</a>
+                        <a href="https://wa.me/5511961122160" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> WhatsApp</a>
+                        <button type="button" class="btn btn-secondary" id="copy-email" data-email="filipepicinin7@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copiar e-mail</button>
+                    </div>
+                    <ul class="contact-list">
+                        <li><a href="https://linkedin.com/in/filipe-picinin" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin-in"/></svg> LinkedIn</a></li>
+                        <li><a href="https://github.com/picininf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></li>
+                        <li><a href="mailto:filipepicinin7@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg> filipepicinin7@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <footer id="contato" class="contact-section">
-        <div class="container text-center" data-reveal="zoom">
-
-            <h2>Vamos criar algo incrível juntos?</h2>
-            <p class="contact-lead">
-                Estou sempre aberto a oportunidades de trabalho, projetos freelance ou apenas para trocar uma ideia sobre desenvolvimento web.
-            </p>
-            <a href="mailto:filipepicinin7@gmail.com" class="btn-primary contact-btn">
-                <i class="fas fa-envelope" aria-hidden="true"></i> Enviar um E-mail
-            </a>
-
-            <div class="social-links">
-                <a href="https://github.com/picininf" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://linkedin.com/in/filipe-picinin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <a href="https://wa.me/5511961122160" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-            </div>
-
-            <p class="copy">&copy; <span id="ano">2026</span> Filipe Picinin. Todos os direitos reservados.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="ano">2026</span> Filipe Picinin. Todos os direitos reservados.</p>
+            <a href="https://github.com/picininf/portfolio-picinin" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código-fonte deste site</a>
         </div>
     </footer>
 
+    <aside aria-label="Atalhos">
+    <a href="https://wa.me/5511961122160" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Falar pelo WhatsApp">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+    </a>
+    <button type="button" class="icon-btn to-top" id="to-top" aria-label="Voltar ao topo">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+    </button>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <div id="config-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="config-modal-title" aria-hidden="true">
         <div class="modal-content">
-            <h3 id="config-modal-title">
-                <i class="fas fa-sliders-h" aria-hidden="true"></i>
-                Ajustar Efeito Visual
-            </h3>
+            <h3 id="config-modal-title"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Ajustar efeito visual</h3>
             <div class="control-group">
                 <label for="input-width">Espessura: <span id="val-width">14px</span></label>
                 <input type="range" id="input-width" min="4" max="30" value="14">
@@ -615,12 +519,12 @@
                 <label for="input-quantity">Quantidade: <span id="val-quantity">24</span></label>
                 <input type="range" id="input-quantity" min="10" max="50" value="24">
             </div>
-            <button id="close-modal-btn" class="btn-primary">Aplicar e Fechar</button>
+            <button type="button" id="close-modal-btn" class="btn btn-primary">Aplicar e fechar</button>
         </div>
     </div>
 
     <dialog id="lightbox" class="lightbox" aria-label="Certificado ampliado">
-        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
         <img id="lightbox-img" src="" alt="">
     </dialog>
 
