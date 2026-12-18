@@ -479,6 +479,13 @@ if (finePointer && !prefersReducedMotion) {
             pts[0].x = anchorX; pts[0].y = 0;
             for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], segLen * stretch, false);
             constrain(pts[SEGMENTS], pts[SEGMENTS + 1], cardDist, true);
+            // paredes invisíveis: o crachá nunca sai da largura da tela
+            const pad = Math.min(badge.offsetWidth * 0.5, wrap.clientWidth / 2 - 4);
+            for (let i = SEGMENTS; i <= SEGMENTS + 1; i++) {
+                const p = pts[i];
+                if (p.x < pad) { p.x = pad; p.px = Math.max(p.px, p.x + (p.x - p.px) * 0.3); }
+                else if (p.x > wrap.clientWidth - pad) { p.x = wrap.clientWidth - pad; p.px = Math.min(p.px, p.x + (p.x - p.px) * 0.3); }
+            }
         }
     }
 

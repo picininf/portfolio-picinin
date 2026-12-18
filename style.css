@@ -375,7 +375,7 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
     position: relative;
     align-self: start;
     width: 100%;
-    height: 620px;
+    height: 580px;
     margin-top: -96px;
     z-index: 1;
 }
@@ -399,7 +399,7 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
     position: absolute;
     top: 0;
     left: 0;
-    width: var(--bw, 184px);
+    width: var(--bw, 236px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -427,8 +427,8 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
 .badge-card {
     position: relative;
     width: 100%;
-    padding: 30px 14px 14px;
-    border-radius: 20px;
+    padding: 30px 16px 16px;
+    border-radius: 22px;
     color: #f8fafc;
     background:
         radial-gradient(120% 70% at 50% 0%, rgba(99, 102, 241, 0.55), transparent 60%),
@@ -467,14 +467,14 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
 .badge-photo {
     position: relative;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 0.88;
     border-radius: 14px;
     overflow: hidden;
     padding: 2px;
     background: linear-gradient(135deg, #818cf8, #c084fc 50%, #22d3ee);
 }
 .badge-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: #0f172a; pointer-events: none; }
-.badge-name { position: relative; margin-top: 14px; font-size: 1.28rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+.badge-name { position: relative; margin-top: 14px; font-size: 1.4rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
 .badge-role { position: relative; margin-top: 4px; font-size: 0.74rem; font-weight: 600; color: #a5b4fc; }
 .badge-tags { position: relative; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 .badge-tags span { padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(165, 180, 252, 0.3); background: rgba(99, 102, 241, 0.16); font-size: 0.62rem; font-weight: 700; color: #c7d2fe; }
@@ -870,7 +870,7 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
     .hero-btns, .hero-stack { justify-content: center; }
 
     .hero-image-wrapper { order: -1; height: 480px; margin-top: -60px; }
-    .badge { --bw: 168px; }
+    .badge { --bw: 204px; }
     .lanyard-hint { bottom: 4px; }
 
     .about-grid { grid-template-columns: 1fr; }
