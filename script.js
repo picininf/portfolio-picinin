@@ -409,6 +409,8 @@ if (finePointer && !prefersReducedMotion) {
 
     let pts = [];            // pontos da fita + clipe + centro do crachá
     let segLen = 0, cardDist = 0, anchorX = 0;
+    let stretch = 1, stretchV = 0;   // fator de elasticidade da fita (estilingue)
+    const MAX_STRETCH = 1.6;
     let dragging = false, grabDX = 0, grabDY = 0, dragX = 0, dragY = 0;
     let running = false, last = 0, acc = 0, visible = true;
 
@@ -453,19 +455,29 @@ if (finePointer && !prefersReducedMotion) {
         const card = pts[pts.length - 1];
         if (dragging) {
             // limita o alcance para não esticar a fita
-            const reach = segLen * SEGMENTS + cardDist;
+            const rope = segLen * SEGMENTS;
             let tx = dragX - grabDX - anchorX, ty = dragY - grabDY;
             const d = Math.hypot(tx, ty);
-            if (d > reach) { tx *= reach / d; ty *= reach / d; }
+            const maxReach = rope * MAX_STRETCH + cardDist;
+            if (d > maxReach) { tx *= maxReach / d; ty *= maxReach / d; }
+            // quanto além do comprimento natural a fita é puxada, mais ela estica
+            const want = Math.min(MAX_STRETCH, Math.max(1, (Math.min(d, maxReach) - cardDist) / rope));
+            stretch += (want - stretch) * 0.5;
+            stretchV = 0;
             const ox = card.x, oy = card.y;
             card.x = anchorX + tx; card.y = ty; card.px = ox; card.py = oy;
             card.w = 0;
         } else {
             card.w = 0.35;
+            // mola: ao soltar, a fita volta ao tamanho e lança o crachá para cima
+            stretchV += (1 - stretch) * 0.1;
+            stretchV = Math.max(-0.022, Math.min(0.022, stretchV * 0.9));
+            stretch = Math.max(0.94, stretch + stretchV);
+            if (Math.abs(stretch - 1) < 0.0005 && Math.abs(stretchV) < 0.0005) { stretch = 1; stretchV = 0; }
         }
         for (let k = 0; k < ITERATIONS; k++) {
             pts[0].x = anchorX; pts[0].y = 0;
-            for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], segLen, false);
+            for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], segLen * stretch, false);
             constrain(pts[SEGMENTS], pts[SEGMENTS + 1], cardDist, true);
         }
     }
@@ -482,6 +494,12 @@ if (finePointer && !prefersReducedMotion) {
         d += ` L ${clip.x.toFixed(1)} ${(clip.y + 6).toFixed(1)}`;
         strapPath.setAttribute('d', d);
         strapEdge.setAttribute('d', d);
+        // a fita afina quando esticada
+        const thin = 1 / Math.pow(Math.max(stretch, 0.9), 1.1);
+        strapPath.setAttribute('stroke-width', (15 * thin).toFixed(1));
+        strapEdge.setAttribute('stroke-width', (19 * thin).toFixed(1));
+        // reflexo holográfico acompanha a inclinação
+        badge.style.setProperty('--sheen', `${(50 - angle * 90).toFixed(1)}%`);
     }
 
     function frame(now) {
@@ -550,4 +568,28 @@ if (finePointer && !prefersReducedMotion) {
     const photo = $('img', badge);
     if (photo && !photo.complete) photo.addEventListener('load', init, { once: true });
     else init();
+})();
+
+
+// --- linha do tempo: a linha "enche" conforme a rolagem ----------------------
+(function timelineProgress() {
+    const tl = $('#timeline');
+    if (!tl) return;
+    const items = $$('.timeline-item', tl);
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const r = tl.getBoundingClientRect();
+        const mid = window.innerHeight * 0.55;
+        const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+        tl.style.setProperty('--tl', p.toFixed(4));
+        items.forEach(item => {
+            const dot = $('.timeline-dot', item).getBoundingClientRect();
+            item.classList.toggle('is-active', dot.top + dot.height / 2 < mid);
+        });
+    };
+    const onTl = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onTl, { passive: true });
+    window.addEventListener('resize', onTl);
+    update();
 })();
