@@ -403,7 +403,7 @@ if (finePointer && !prefersReducedMotion) {
 
     const SEGMENTS = 9;
     const GRAVITY = 0.55;
-    const DAMPING = 0.992;
+    const DAMPING = 0.98;
     const ITERATIONS = 14;
     const TOP_OFFSET = 120; // o SVG começa 120px acima do contêiner
 
@@ -425,9 +425,9 @@ if (finePointer && !prefersReducedMotion) {
         pts = [];
         // começa quase todo recolhido no topo, com um pouco de assimetria, e "cai"
         for (let i = 0; i <= SEGMENTS + 1; i++) {
-            const x = anchorX + (prefersReducedMotion ? 0 : 6 + i * 1.5);
+            const x = anchorX + (prefersReducedMotion ? 0 : 2 + i * 0.6);
             const y = prefersReducedMotion ? Math.min(i, SEGMENTS) * segLen + (i > SEGMENTS ? cardDist : 0) : i * 3;
-            pts.push({ x, y, px: prefersReducedMotion ? x : x - 2.5, py: y, w: i === 0 ? 0 : (i === SEGMENTS + 1 ? 0.35 : 1) });
+            pts.push({ x, y, px: prefersReducedMotion ? x : x - 0.8, py: y, w: i === 0 ? 0 : (i === SEGMENTS + 1 ? 0.35 : 1) });
         }
         pts[0].x = anchorX; pts[0].y = 0;
     }
@@ -475,17 +475,16 @@ if (finePointer && !prefersReducedMotion) {
             stretch = Math.max(0.94, stretch + stretchV);
             if (Math.abs(stretch - 1) < 0.0005 && Math.abs(stretchV) < 0.0005) { stretch = 1; stretchV = 0; }
         }
+        // limite suave nas laterais (sem "bater"): quanto mais longe, maior a força de volta
+        const swing = Math.max(20, wrap.clientWidth / 2 - badge.offsetWidth * 0.62);
+        for (let i = SEGMENTS; i <= SEGMENTS + 1; i++) {
+            const off = pts[i].x - anchorX;
+            if (!dragging && Math.abs(off) > swing) pts[i].x -= (Math.abs(off) - swing) * 0.12 * Math.sign(off);
+        }
         for (let k = 0; k < ITERATIONS; k++) {
             pts[0].x = anchorX; pts[0].y = 0;
             for (let i = 0; i < SEGMENTS; i++) constrain(pts[i], pts[i + 1], segLen * stretch, false);
             constrain(pts[SEGMENTS], pts[SEGMENTS + 1], cardDist, true);
-            // paredes invisíveis: o crachá nunca sai da largura da tela
-            const pad = Math.min(badge.offsetWidth * 0.5, wrap.clientWidth / 2 - 4);
-            for (let i = SEGMENTS; i <= SEGMENTS + 1; i++) {
-                const p = pts[i];
-                if (p.x < pad) { p.x = pad; p.px = Math.max(p.px, p.x + (p.x - p.px) * 0.3); }
-                else if (p.x > wrap.clientWidth - pad) { p.x = wrap.clientWidth - pad; p.px = Math.min(p.px, p.x + (p.x - p.px) * 0.3); }
-            }
         }
     }
 
