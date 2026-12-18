@@ -3,16 +3,37 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Portfolio | Filipe Picinin</title>
-    <meta name="description" content="Portfólio de Filipe Picinin, estudante de Engenharia de Software: projetos web, tecnologias, certificações e contato.">
+    <title>Filipe Picinin | Desenvolvedor Web</title>
+    <meta name="description" content="Portfólio de Filipe Picinin: técnico em Informática (CEAP) e futuro aluno de Engenharia de Software. Projetos web, trajetória, certificações Oracle e contato.">
     <meta name="author" content="Filipe Picinin">
     <meta name="theme-color" content="#0b0f19">
+    <link rel="canonical" href="https://picininf.github.io/portfolio-picinin/">
+    <script>
+        /* aplica o tema antes de pintar a página (evita o "flash" de tema errado) */
+        (function () {
+            var d = document.documentElement, t = null;
+            d.classList.add('js');
+            try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
+            if (t === 'light') {
+                d.classList.add('light-mode');
+            }
+        })();
+    </script>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Portfolio | Filipe Picinin">
-    <meta property="og:description" content="Projetos web, tecnologias e certificações de Filipe Picinin.">
+    <meta property="og:title" content="Filipe Picinin | Desenvolvedor Web">
+    <meta property="og:description" content="Projetos web, trajetória, tecnologias e certificações de Filipe Picinin.">
     <meta property="og:url" content="https://picininf.github.io/portfolio-picinin/">
-    <meta property="og:image" content="https://picininf.github.io/portfolio-picinin/avatar.jpg">
+    <meta property="og:image" content="https://picininf.github.io/portfolio-picinin/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Filipe Picinin | Desenvolvedor Web">
+    <meta name="twitter:description" content="Projetos web, trajetória, tecnologias e certificações.">
+    <meta name="twitter:image" content="https://picininf.github.io/portfolio-picinin/og-image.jpg">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Filipe Picinin","url":"https://picininf.github.io/portfolio-picinin/","image":"https://picininf.github.io/portfolio-picinin/avatar.jpg","jobTitle":"Desenvolvedor Web","sameAs":["https://github.com/picininf","https://linkedin.com/in/filipe-picinin"],"knowsAbout":["Java","JavaScript","React","Node.js","Python","Supabase"]}
+    </script>
     <meta property="og:locale" content="pt_BR">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
@@ -21,7 +42,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <link rel="stylesheet" href="style.css">
@@ -31,7 +51,7 @@
 
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
-    <aside class="floating-contact-card" data-aos="fade-left" aria-label="Contato rápido">
+    <aside class="floating-contact-card" data-reveal="left" aria-label="Contato rápido">
         <div class="floating-contact-header">
             <span class="pulse-indicator" aria-hidden="true"></span>
             <h2 class="floating-contact-title">Fale Comigo</h2>
@@ -76,6 +96,7 @@
                 <div class="cloud-container">
                     <nav class="menu-navigation" aria-label="Navegação principal">
                         <a href="#sobre" class="menu-link">Sobre</a>
+                        <a href="#trajetoria" class="menu-link">Trajetória</a>
                         <a href="#tecnologias" class="menu-link">Techs</a>
                         <a href="#projetos" class="menu-link">Projetos</a>
                         <a href="#certificados" class="menu-link">Certificados</a>
@@ -105,20 +126,20 @@
 
     <section class="hero" aria-label="Apresentação">
         <div class="hero-container container">
-            <div class="hero-content" data-aos="fade-right">
+            <div class="hero-content" data-reveal="right">
                 <span class="subtitle">Disponível para novos projetos</span>
                 <h1>
                     Criando experiências digitais
                     <span class="gradient-text">memoráveis</span>
                 </h1>
-                <p>Estudante de Engenharia de Software, desenvolvendo sites, sistemas web e aplicações em Java.</p>
+                <p>Técnico em Informática pelo CEAP e futuro aluno de Engenharia de Software. Desenvolvo sites, sistemas web e aplicações em Java.</p>
                 <div class="hero-btns">
                     <a href="#projetos" class="btn-primary">Ver Projetos</a>
                     <a href="#contato" class="btn-secondary">Vamos conversar</a>
                 </div>
             </div>
 
-            <div class="hero-image-wrapper" data-aos="fade-left">
+            <div class="hero-image-wrapper" data-reveal="left">
                 <div class="rainbow-tracks-container" aria-hidden="true"></div>
 
                 <div class="avatar-holder">
@@ -132,12 +153,15 @@
         </div>
     </section>
 
-    <section id="sobre" class="container" data-aos="fade-up">
+    <section id="sobre" class="container" data-reveal="up">
         <div class="about-grid">
             <div class="about-text">
                 <h2>Sobre Mim</h2>
                 <p>
-                    Olá! Sou um desenvolvedor apaixonado por tecnologia e por resolver problemas complexos através de código limpo e eficiente. Minha jornada no desenvolvimento me permite transformar ideias abstratas em sistemas escaláveis e designs interativos.
+                    Olá! Sou o Filipe, desenvolvedor apaixonado por tecnologia e por resolver problemas com código limpo e eficiente. Me formei no curso técnico de Informática do CEAP, trabalho com suporte de TI e, em paralelo, crio sites e sistemas web para pequenos negócios.
+                </p>
+                <p>
+                    Trabalho com Java, JavaScript, React, Node.js e Supabase, tenho inglês avançado (B2) e começo Engenharia de Software na Faculdade Impacta em 2027.1.
                 </p>
             </div>
             <div class="about-stats">
@@ -146,23 +170,83 @@
                     <p>Anos de curso técnico</p>
                 </div>
                 <div class="stat-card">
-                    <h3>+5</h3>
-                    <p>Projetos Entregues</p>
+                    <h3>+6</h3>
+                    <p>Projetos publicados</p>
                 </div>
                 <div class="stat-card">
-                    <h3>100%</h3>
-                    <p>Foco em Qualidade</p>
+                    <h3>5</h3>
+                    <p>Certificações e cursos</p>
                 </div>
                 <div class="stat-card">
-                    <h3>+5</h3>
-                    <p>Clientes Satisfeitos</p>
+                    <h3>B2</h3>
+                    <p>Inglês (5 anos de curso)</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="trajetoria" class="container" data-reveal="up">
+        <h2 class="center-title">Minha Trajetória</h2>
+        <ol class="timeline">
+            <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2023 – 2025</span>
+                    <h3>Curso Técnico em Informática</h3>
+                    <span class="timeline-place">CEAP</span>
+                    <p>Base em lógica de programação, Java, bancos de dados e desenvolvimento web, com a conclusão do curso técnico. O ensino médio foi concluído no Colégio Elite.</p>
+                </div>
+            </li>
+            <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-certificate"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2025</span>
+                    <h3>Certificações Oracle e JobReady</h3>
+                    <span class="timeline-place">Oracle / Oracle Academy / Wadhwani Foundation</span>
+                    <p>Oracle Certified Associate Java SE 8 Programmer, Java Fundamentals, Java Programming e o JobReady (competências para empregabilidade).</p>
+                </div>
+            </li>
+            <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2026</span>
+                    <h3>Primeiros projetos e clientes</h3>
+                    <span class="timeline-place">Projetos próprios e freelance</span>
+                    <p>Publiquei no GitHub o Clifi Studios, o MoveControl, a Nozama Tech, o Nexus Fitness e o Oule App. Também comecei a criar sites e sistemas para microempresas.</p>
+                </div>
+            </li>
+            <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-headset"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2026 – atual</span>
+                    <h3>Estagiário de Helpdesk (TI)</h3>
+                    <span class="timeline-place">CEAP</span>
+                    <p>Suporte a usuários, manutenção de computadores e notebooks, controle de estoque de máquinas e chamados no GLPI.</p>
+                </div>
+            </li>
+            <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-lightbulb"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2026</span>
+                    <h3>FIAP: Soluções Tecnológicas Emergentes</h3>
+                    <span class="timeline-place">FIAP, Nano Courses</span>
+                    <p>Curso de 40 horas sobre tendências e inovações tecnológicas do mercado de TI.</p>
+                </div>
+            </li>
+            <li class="timeline-item timeline-item--future">
+                <span class="timeline-dot" aria-hidden="true"><i class="fas fa-rocket"></i></span>
+                <div class="timeline-card">
+                    <span class="timeline-date">2027.1</span>
+                    <h3>Engenharia de Software</h3>
+                    <span class="timeline-place">Faculdade Impacta</span>
+                    <p>Próximo passo: o bacharelado em Engenharia de Software, com início no primeiro semestre de 2027.</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
     <section id="tecnologias" class="tech-section">
-        <div class="container" data-aos="fade-up">
+        <div class="container" data-reveal="up">
             <h2 class="center-title">Minha Stack Tecnológica</h2>
             <ul class="tech-grid" role="list">
                 <li class="tech-card">
@@ -201,11 +285,15 @@
                     <i class="fa-brands fa-java" aria-hidden="true"></i>
                     <span>Java</span>
                 </li>
+                <li class="tech-card">
+                    <i class="fas fa-code" aria-hidden="true"></i>
+                    <span>C++</span>
+                </li>
             </ul>
         </div>
     </section>
 
-    <section id="soft-skills" class="container" data-aos="fade-up">
+    <section id="soft-skills" class="container" data-reveal="up">
         <h2 class="center-title">Soft Skills</h2>
         <div class="skills-grid">
             <div class="skill-card">
@@ -242,7 +330,7 @@
         </div>
     </section>
 
-    <section id="projetos" class="container" data-aos="fade-up">
+    <section id="projetos" class="container" data-reveal="up">
         <h2 class="center-title">Projetos em Destaque</h2>
         <div class="projects-grid">
 
@@ -329,6 +417,26 @@
             </article>
 
             <article class="project-card">
+                <div class="project-image">
+                    <img src="projeto-zenix-dev.jpg" alt="Página inicial do site da Zenix Dev" width="960" height="600" loading="lazy" decoding="async">
+                    <div class="overlay">
+                        <a href="https://github.com/picininf/ZenixDev" target="_blank" rel="noopener noreferrer" aria-label="Código do site da Zenix Dev no GitHub"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Site Institucional / Negócio Próprio</span>
+                    <h3>Zenix Dev</h3>
+                    <p>Site da minha marca de criação de sites e sistemas sob medida: serviços, diferenciais, etapas de trabalho, dúvidas frequentes e formulário que abre o contato direto pelo WhatsApp.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Responsivo</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
                 <div class="project-image project-image--placeholder" aria-hidden="true">
                     <i class="fas fa-wallet"></i>
                 </div>
@@ -354,14 +462,16 @@
     </section>
 
     <section id="certificados" class="section-spacing">
-        <div class="container" data-aos="fade-up">
+        <div class="container" data-reveal="up">
             <h2 class="center-title">Certificações e Cursos</h2>
 
             <div class="certificates-grid">
 
                 <article class="cert-card">
                     <div class="cert-image-wrapper">
-                        <img src="cert-oracle-java-se8.jpg" alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" width="800" height="451" loading="lazy" decoding="async">
+                        <button type="button" class="cert-zoom" data-full="cert-oracle-java-se8.jpg" data-alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" aria-label="Ampliar: Certificado Oracle Certified Associate, Java SE 8 Programmer">
+                            <img src="cert-oracle-java-se8.jpg" alt="Certificado Oracle Certified Associate, Java SE 8 Programmer" width="800" height="451" loading="lazy" decoding="async">
+                        </button>
                         <span class="cert-badge">2025</span>
                     </div>
                     <div class="cert-content">
@@ -380,7 +490,9 @@
 
                 <article class="cert-card">
                     <div class="cert-image-wrapper">
-                        <img src="cert-java-fundamentals.jpg" alt="Certificado Java Fundamentals, Oracle Academy" width="800" height="616" loading="lazy" decoding="async">
+                        <button type="button" class="cert-zoom" data-full="cert-java-fundamentals.jpg" data-alt="Certificado Java Fundamentals, Oracle Academy" aria-label="Ampliar: Certificado Java Fundamentals, Oracle Academy">
+                            <img src="cert-java-fundamentals.jpg" alt="Certificado Java Fundamentals, Oracle Academy" width="800" height="616" loading="lazy" decoding="async">
+                        </button>
                         <span class="cert-badge">2025</span>
                     </div>
                     <div class="cert-content">
@@ -399,7 +511,9 @@
 
                 <article class="cert-card">
                     <div class="cert-image-wrapper">
-                        <img src="cert-java-programming.jpg" alt="Certificado Java Programming, Oracle Academy" width="800" height="619" loading="lazy" decoding="async">
+                        <button type="button" class="cert-zoom" data-full="cert-java-programming.jpg" data-alt="Certificado Java Programming, Oracle Academy" aria-label="Ampliar: Certificado Java Programming, Oracle Academy">
+                            <img src="cert-java-programming.jpg" alt="Certificado Java Programming, Oracle Academy" width="800" height="619" loading="lazy" decoding="async">
+                        </button>
                         <span class="cert-badge">2025</span>
                     </div>
                     <div class="cert-content">
@@ -417,7 +531,9 @@
 
                 <article class="cert-card">
                     <div class="cert-image-wrapper">
-                        <img src="cert-fiap-emergentes.jpg" alt="Certificado Soluções Tecnológicas Emergentes, FIAP" width="800" height="565" loading="lazy" decoding="async">
+                        <button type="button" class="cert-zoom" data-full="cert-fiap-emergentes.jpg" data-alt="Certificado Soluções Tecnológicas Emergentes, FIAP" aria-label="Ampliar: Certificado Soluções Tecnológicas Emergentes, FIAP">
+                            <img src="cert-fiap-emergentes.jpg" alt="Certificado Soluções Tecnológicas Emergentes, FIAP" width="800" height="565" loading="lazy" decoding="async">
+                        </button>
                         <span class="cert-badge">2026</span>
                     </div>
                     <div class="cert-content">
@@ -436,7 +552,9 @@
 
                 <article class="cert-card">
                     <div class="cert-image-wrapper">
-                        <img src="cert-jobready.jpg" alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" width="781" height="555" loading="lazy" decoding="async">
+                        <button type="button" class="cert-zoom" data-full="cert-jobready.jpg" data-alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" aria-label="Ampliar: Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation">
+                            <img src="cert-jobready.jpg" alt="Certificado JobReady: Competências para Empregabilidade, Wadhwani Foundation" width="781" height="555" loading="lazy" decoding="async">
+                        </button>
                         <span class="cert-badge">2025</span>
                     </div>
                     <div class="cert-content">
@@ -459,11 +577,11 @@
     </main>
 
     <footer id="contato" class="contact-section">
-        <div class="container text-center" data-aos="zoom-in">
+        <div class="container text-center" data-reveal="zoom">
 
             <h2>Vamos criar algo incrível juntos?</h2>
             <p class="contact-lead">
-                Estou sempre aberto a oportunidades de trabalho, projetos freelancers ou apenas para trocar uma ideia sobre desenvolvimento web.
+                Estou sempre aberto a oportunidades de trabalho, projetos freelance ou apenas para trocar uma ideia sobre desenvolvimento web.
             </p>
             <a href="mailto:filipepicinin7@gmail.com" class="btn-primary contact-btn">
                 <i class="fas fa-envelope" aria-hidden="true"></i> Enviar um E-mail
@@ -501,7 +619,11 @@
         </div>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <dialog id="lightbox" class="lightbox" aria-label="Certificado ampliado">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <img id="lightbox-img" src="" alt="">
+    </dialog>
+
     <script src="script.js" defer></script>
 </body>
 </html>

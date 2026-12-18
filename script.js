@@ -1,14 +1,20 @@
 // ==========================================
-// AOS ANIMAÇÕES
+// ANIMAÇÃO DE ENTRADA (sem bibliotecas externas)
 // ==========================================
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (window.AOS) {
-    AOS.init({
-        once: true,
-        mirror: false,
-        disable: prefersReducedMotion
-    });
+const revealEls = document.querySelectorAll('[data-reveal]');
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+} else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
 }
 
 // Ano atual no rodapé
@@ -103,6 +109,12 @@ generateRainbow();
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
 
+let heroVisible = true;
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; })
+        .observe(document.querySelector('.hero'));
+}
+
 function updateTrackRotations() {
     const rect = tracksContainer.getBoundingClientRect();
     if (rect.width === 0) return;
@@ -135,7 +147,7 @@ function updateTrackRotations() {
 // Agrupa as atualizações em um quadro de animação (evita recalcular a cada pixel do mouse)
 let rotationFrame = null;
 function scheduleTrackRotations() {
-    if (rotationFrame) return;
+    if (rotationFrame || !heroVisible) return;
     rotationFrame = requestAnimationFrame(() => {
         rotationFrame = null;
         updateTrackRotations();
@@ -201,28 +213,22 @@ menuToggle.addEventListener('click', toggleMenu);
 cloudBackdrop.addEventListener('click', toggleMenu);
 menuLinks.forEach(link => {
     link.addEventListener('click', () => {
-        setTimeout(toggleMenu, 150);
+        // fecha já: com o body travado (overflow hidden) o navegador não rolaria até a seção
+        if (cloudMenu.classList.contains('active')) toggleMenu();
     });
 });
 
 // ==========================================
 // PERSISTÊNCIA E ALTERNÂNCIA DE TEMA
 // ==========================================
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('portfolio-theme'); } catch (e) { /* navegação privada */ }
-if (savedTheme === 'light') {
-    document.body.classList.add('light-mode');
-    updateThemeUI(true);
-}
+// A classe inicial é aplicada por um script no <head> (evita o "flash" de tema errado).
+const rootEl = document.documentElement;
+updateThemeUI(rootEl.classList.contains('light-mode'));
 
 themeToggleBtn.addEventListener('click', () => {
-    const isLightNow = document.body.classList.toggle('light-mode');
+    const isLightNow = rootEl.classList.toggle('light-mode');
     try { localStorage.setItem('portfolio-theme', isLightNow ? 'light' : 'dark'); } catch (e) { /* ignora */ }
     updateThemeUI(isLightNow);
-    
-    // Corrige bordas do avatar instantaneamente na troca de tema
-    const avatar = document.querySelector('.hero-avatar');
-    if(avatar) avatar.style.borderColor = isLightNow ? '#f9fafb' : '#0b0f19';
 });
 
 function updateThemeUI(isLight) {
@@ -260,6 +266,16 @@ function closeModal() {
 configBtn.addEventListener('click', openModal);
 closeModalBtn.addEventListener('click', closeModal);
 configModal.addEventListener('click', (e) => { if (e.target === configModal) closeModal(); });
+
+// Tab fica preso dentro do modal enquanto ele está aberto
+configModal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = configModal.querySelectorAll('input, button');
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 // Tecla Esc fecha o modal ou o menu
 document.addEventListener('keydown', (e) => {
@@ -302,4 +318,28 @@ window.addEventListener('pointermove', (e) => {
 window.addEventListener('pointerup', () => {
     isDragging = false;
     modalHeader.style.cursor = 'move';
-});
+});
+
+
+// ==========================================
+// LIGHTBOX DOS CERTIFICADOS
+// ==========================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxClose = document.getElementById('lightbox-close');
+
+if (lightbox && typeof lightbox.showModal === 'function') {
+    document.querySelectorAll('.cert-zoom').forEach(btn => {
+        btn.addEventListener('click', () => {
+            lightboxImg.src = btn.dataset.full;
+            lightboxImg.alt = btn.dataset.alt || '';
+            lightbox.showModal();
+        });
+    });
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    // clique fora da imagem fecha
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+} else {
+    // navegadores sem <dialog>: o botão simplesmente não amplia
+    document.querySelectorAll('.cert-zoom').forEach(btn => { btn.style.cursor = 'default'; });
+}
