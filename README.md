@@ -12,7 +12,7 @@ Site estático (HTML, CSS e JavaScript puros), sem build e **sem dependências e
 |---|---|
 | `index.html` | Conteúdo: hero, sobre, projetos, stack, trajetória, certificados, soft skills e contato. Contém o sprite de ícones SVG e a política de segurança (CSP) |
 | `style.css` | Design tokens, temas claro/escuro (escuro por padrão; a escolha fica salva) e responsividade |
-| `script.js` | Menu, tema, scroll-spy, arco-íris interativo, modal de ajustes, lightbox dos certificados e botão de copiar e-mail |
+| `script.js` | Menu, tema, scroll-spy, efeitos dinâmicos (cursor, tilt, contadores, linha do tempo), crachá com física (fita elástica), lightbox dos certificados e botão de copiar e-mail |
 | `fonts/` | Inter (variável, subconjuntos latin e latin-ext), hospedada localmente |
 | `*.webp` | Imagens otimizadas (avatar, projetos e certificados) |
 | `og-image.jpg`, `favicon.svg` | Pré-visualização ao compartilhar o link e ícone da aba |

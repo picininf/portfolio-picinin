@@ -308,7 +308,8 @@ html.light-mode .theme-toggle .icon-moon { display: block; }
 .hero {
     position: relative;
     padding-top: calc(var(--header-h) + 24px);
-    min-height: min(100svh, 820px);
+    padding-bottom: clamp(56px, 8vh, 88px);
+    min-height: min(100svh, 860px);
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -911,7 +912,7 @@ html.light-mode .stack-num, html.light-mode .tech-mark { color: hsl(var(--h) 70%
     .nav, .header-actions .btn { display: none; }
     .menu-toggle { display: inline-grid; }
 
-    .hero { min-height: 0; padding-bottom: 24px; }
+    .hero { min-height: 0; padding-bottom: 48px; }
     .hero-container { grid-template-columns: 1fr; text-align: center; gap: 0; }
     .hero-content { display: flex; flex-direction: column; align-items: center; }
     .hero-btns, .hero-stack { justify-content: center; }
@@ -1045,7 +1046,7 @@ html.light-mode .orb-3 { opacity: 0.08; }
 /* faixa de tecnologias em movimento contínuo */
 .marquee {
     overflow: hidden;
-    padding-block: 16px;
+    padding-block: 22px;
     background: var(--surface);
     border-block: 1px solid var(--border);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
